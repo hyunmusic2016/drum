@@ -526,8 +526,8 @@
 
   function loginForm() {
     var f = el("form", "login");
-    var inp = el("input"); inp.type = "email"; inp.id = "admin-email"; inp.required = true;
-    inp.placeholder = "이메일"; inp.autocomplete = "username"; inp.setAttribute("aria-label", "관리자 이메일");
+    var inp = el("input"); inp.type = "text"; inp.id = "admin-email"; inp.required = true;
+    inp.placeholder = "아이디"; inp.autocomplete = "username"; inp.setAttribute("aria-label", "관리자 아이디");
     var pw = el("input"); pw.type = "password"; pw.id = "admin-password"; pw.required = true;
     pw.placeholder = "비밀번호"; pw.autocomplete = "current-password"; pw.setAttribute("aria-label", "비밀번호");
     f.appendChild(inp); f.appendChild(pw);
@@ -535,9 +535,10 @@
     if (state.loginMsg) f.appendChild(el("p", "login-err", state.loginMsg));
     f.onsubmit = function (e) {
       e.preventDefault(); sbtn.disabled = true;
-      sb.auth.signInWithPassword({ email: inp.value.trim(), password: pw.value }).then(function (res) {
+      var id = inp.value.trim(), ids = (window.APP_CONFIG && APP_CONFIG.LOGIN_IDS) || {};
+      sb.auth.signInWithPassword({ email: ids[id] || id, password: pw.value }).then(function (res) {
         if (res.error) {
-          state.loginMsg = /invalid/i.test(res.error.message) ? "이메일 또는 비밀번호가 맞지 않아요." : "로그인하지 못했어요: " + res.error.message;
+          state.loginMsg = /invalid/i.test(res.error.message) ? "아이디 또는 비밀번호가 맞지 않아요." : "로그인하지 못했어요: " + res.error.message;
           render();
         } else state.loginMsg = "";
       }, function () { state.loginMsg = "로그인하지 못했어요. 인터넷 연결을 확인해 주세요."; render(); });
