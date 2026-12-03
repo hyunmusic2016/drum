@@ -142,7 +142,6 @@
     hd.appendChild(l);
 
     var tools = el("div", "tools");
-    if (window.PWA) tools.appendChild(window.PWA.button); // 앱 설치 (install.js, 설치됐거나 못 하는 기기면 숨김)
     if (sb) tools.appendChild(lv); // 표 오른쪽 끝에 맞춰
     hd.appendChild(tools);
     root.appendChild(hd);
