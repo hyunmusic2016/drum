@@ -6,7 +6,8 @@
   예외: 관리자 > 정기 수업 아래의 메모 한 줄(사용자 요청, 출석부 연동 예정 메모).
   예외: 예약표 오른쪽 안내 칸(이용안내·유의사항·예약방법·QR) — 문구는 관리자 [안내 문구] 탭에서 수정(site_content 표), 기본 문구는 content.js.
   예외: 관리자 [안내 문구] 탭의 문구 규칙 한 줄(빈 줄·**굵게**·!빨강·{주소}).
-- 수정할 때마다 버전을 올린다. `index.html`·`admin.html`의 푸터 `vX.Y.Z`와 모든 `?v=` 쿼리를 함께 바꾸고 `CHANGELOG.md`에 기록한다.
+  예외: 예약표 제목 줄의 [앱 설치] 버튼과 홈 화면 추가 안내창(install.js, 사용자 요청). 설치됐거나 설치 못 하는 기기에선 숨김.
+- 수정할 때마다 버전을 올린다. `index.html`·`admin.html`의 푸터 `vX.Y.Z`와 모든 `?v=` 쿼리(`manifest.webmanifest`·`install.js` 안의 아이콘 주소 포함)를 함께 바꾸고 `CHANGELOG.md`에 기록한다.
   - 기능 추가·화면 변경: 가운데 자리, 오류·문구 수정: 끝자리, 구조 변경: 앞자리
 - 정적 사이트(GitHub Pages) + Supabase. 표·함수·저장소 이름은 반드시 T("이름")·BUCKET 으로 (config.js TABLE_PREFIX, B1 프로젝트와 같이 쓸 때 "drum_"). 설정은 `config.js`, DB는 `supabase/schema.sql`(처음 설정), 이후 변경은 `supabase/*.sql` 파일로 추가.
-- 페이지: `index.html`+`app.js`(예약표, 관리자 UI 없음. 로그인한 관리자는 칸 바로 입력), `admin.html`+`admin.js`(비로그인 시 로그인 화면, 로그인 시 탭 [정기 수업][안내 문구][비밀번호 변경]·로그아웃. 별도 로그인 페이지 없음), 공통 스타일 `style.css`.
+- 페이지: `index.html`+`app.js`(예약표, 관리자 UI 없음. 로그인한 관리자는 칸 바로 입력), `admin.html`+`admin.js`(비로그인 시 로그인 화면, 로그인 시 탭 [정기 수업][안내 문구][비밀번호 변경]·로그아웃. 별도 로그인 페이지 없음), 공통 스타일 `style.css`. 앱 설치(PWA): `manifest.webmanifest`, `install.js`, 아이콘 `icon-192.png`·`icon-512.png`·`apple-touch-icon.png`(로고를 꽉 찬 정사각형으로).
