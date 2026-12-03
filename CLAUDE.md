@@ -6,6 +6,7 @@
   예외: 관리자 > 정기 수업 아래의 메모 한 줄(사용자 요청, 출석부 연동 예정 메모).
   예외: 예약표 오른쪽 안내 칸(이용안내·유의사항·예약방법·QR) — 문구는 관리자 [안내 문구] 탭에서 수정(site_content 표), 기본 문구는 content.js.
   예외: 관리자 [안내 문구] 탭의 문구 규칙 한 줄(빈 줄·**굵게**·!빨강·{주소}).
+- 수정을 마치면 항상 main 에 바로 반영(푸시)한다. (사용자 요청, PR 없이)
 - 수정할 때마다 버전을 올린다. `index.html`·`admin.html`의 푸터 `vX.Y.Z`와 모든 `?v=` 쿼리(`manifest.webmanifest` 안의 아이콘 주소 포함)를 함께 바꾸고 `CHANGELOG.md`에 기록한다.
   - 기능 추가·화면 변경: 가운데 자리, 오류·문구 수정: 끝자리, 구조 변경: 앞자리
 - 정적 사이트(GitHub Pages) + Supabase. 표·함수·저장소 이름은 반드시 T("이름")·BUCKET 으로 (config.js TABLE_PREFIX, B1 프로젝트와 같이 쓸 때 "drum_"). 설정은 `config.js`, DB는 `supabase/schema.sql`(처음 설정), 이후 변경은 `supabase/*.sql` 파일로 추가.
