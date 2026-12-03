@@ -114,7 +114,7 @@
     var d = document.getElementById("admin-dot");
     if (!d) {
       d = el("span", "admin-dot"); d.id = "admin-dot";
-      var ver = document.querySelector(".foot .ver"); // 버전 표시 바로 위
+      var ver = document.querySelector(".foot .foot-row") || document.querySelector(".foot .ver"); // 버전 표시 바로 위
       if (ver) ver.parentNode.insertBefore(d, ver); else document.body.appendChild(d);
     }
     d.classList.toggle("on", !!state.isAdmin);
