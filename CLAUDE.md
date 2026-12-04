@@ -10,3 +10,4 @@
   - 기능 추가·화면 변경: 가운데 자리, 오류·문구 수정: 끝자리, 구조 변경: 앞자리
 - 정적 사이트(GitHub Pages) + Supabase. 표·함수·저장소 이름은 반드시 T("이름")·BUCKET 으로 (config.js TABLE_PREFIX, B1 프로젝트와 같이 쓸 때 "drum_"). 설정은 `config.js`, DB는 `supabase/schema.sql`(처음 설정), 이후 변경은 `supabase/*.sql` 파일로 추가.
 - 페이지: `index.html`+`app.js`(예약표, 관리자 UI 없음. 로그인한 관리자는 칸 바로 입력), `admin.html`+`admin.js`(비로그인 시 로그인 화면, 로그인 시 탭 [정기 수업][안내 문구][비밀번호 변경]·로그아웃. 별도 로그인 페이지 없음), 공통 스타일 `style.css`. 앱 설치(PWA, 화면에 설치 버튼 없음): `manifest.webmanifest`, 아이콘 `icon-192.png`·`icon-512.png`·`apple-touch-icon.png`(로고를 꽉 찬 정사각형으로).
+- 출석부 연동: `supabase/attendance_sync.sql`(출석부가 정기 수업·연기·보강을 source "출석부:장근호" 칸으로만 넣고 뺌, 손으로 넣은 칸은 안 건드림). 보내는 쪽은 hyunmusic2016/data `supabase/019_drum_sync.sql`.
